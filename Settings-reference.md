@@ -67,6 +67,7 @@ Right-click the tray icon, then **Settings**. Three tabs: Shortcuts, Audio, Gene
 | Shortcut to switch it on or off | Combination that toggles the mode | none | key combination | [Competitive mode](Competitive-mode) |
 | Switch on automatically | Programs that turn the mode on while they run | empty list | exe names, each once; tick per row | [Competitive mode](Competitive-mode#automatic-mode-per-game) |
 | General: Start with Windows | Runs the app at logon (per user) | off | on/off | [Getting started](Getting-started) |
+| Updates: Check at startup | One request to GitHub 30 s after the start; a notification when a release is newer. Never in competitive mode | off | on/off | this page |
 | Hidden apps | Apps hidden from the mixer, with **Show again** | none | | [The mixer](The-mixer#right-click-an-app) |
 
 Pinning and hiding are done from the mixer's right-click menu. The settings window does not change the pin list.
@@ -80,3 +81,7 @@ Every shortcut combination (free shortcuts, competitive, profiles, Mute everythi
 `%APPDATA%\SonicScrewdriver\settings.json` is indented JSON. Top-level keys are the property names used by the program: `Bindings`, `StartWithWindows`, `CompetitiveMode`, `CompetitiveHotkey`, `AutoPrograms`, `KeyRemaps`, `FreeHotkeys`, `PinnedApps`, `HiddenApps`, `CycleDeviceIds`, `MuteAllHotkey`, `MaxVolumes`, `Profiles`, `NowPlayingInMixer`, `RoutingRules`, `DevicePriorityEnabled`, `DevicePriority`, `MicMuteHotkey`, `MicrophoneInMixer`, `Ducking`, `Streamer`. Enums are written as text.
 
 The project does not declare these names stable, so treat them as informational and prefer the settings window. On load, values are sanitized (names normalized, numbers clamped, duplicates dropped, first one wins). A file that cannot be parsed is copied to `settings.json.bak` and defaults are restored.
+
+### Updates card
+
+"Check for updates" asks GitHub for the latest stable release (pre-releases are ignored). "Install" downloads the installer, checks its SHA256 against the `SHA256SUMS.txt` of the same release, closes the app, installs silently and starts it again; unsaved changes in the window are lost (the window asks first). Both buttons are off in competitive mode. GitHub sees your IP address and the fixed name `SonicScrewdriver`, nothing else. If the app was installed with winget or Chocolatey, the package manager still works but sees the newer version it did not install.

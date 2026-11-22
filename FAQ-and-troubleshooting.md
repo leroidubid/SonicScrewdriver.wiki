@@ -26,7 +26,9 @@
 
 **Is it a cheat? Does it work in full-screen games?** It is not a cheat, and the full-screen case is why it exists. See [Competitive mode](Competitive-mode).
 
-**Does it use the network?** No. It collects nothing.
+**Does it use the network?** Only for the update check, which you start with the button in Settings > General (or tick to run at startup; off by default, never in competitive mode). It asks GitHub for the latest release. It collects nothing.
+
+**Where is the log?** Unexpected errors go to `%APPDATA%\SonicScrewdriver\log.txt` (about 100 KB at most, never sent anywhere). Attach it to a bug report.
 
 **Why does SmartScreen warn me?** The files are not code-signed. Click More info, then Run anyway. Compare your download with `SHA256SUMS.txt`. You can also check that it was built from the repository with the GitHub CLI: `gh attestation verify SonicScrewdriver-Setup-x.y.z.exe --repo leroidubid/SonicScrewdriver`.
 

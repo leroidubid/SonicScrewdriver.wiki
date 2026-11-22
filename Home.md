@@ -48,4 +48,4 @@ New here? Start with [Getting started](Getting-started).
 - [Settings reference](Settings-reference): every option of the settings window.
 - [FAQ and troubleshooting](FAQ-and-troubleshooting)
 
-The app uses no network and collects nothing. It is not affiliated with or endorsed by the BBC.
+The app makes no network request unless you start an update check, and collects nothing. It is not affiliated with or endorsed by the BBC.
